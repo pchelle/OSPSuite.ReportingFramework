@@ -3,7 +3,7 @@
 #' @description Manages the creation and writing test project, which can be used for this package or
 #' packages which use the reporting framework as base to build a test project
 #' @export
-TestProjectBuilder <- R6::R6Class( # nolint
+TestProjectBuilder <- R6::R6Class(
   "TestProjectBuilder",
   inherit = ospsuite.utils::Printable,
   cloneable = TRUE,
@@ -115,14 +115,14 @@ TestProjectBuilder <- R6::R6Class( # nolint
       if (is.null(templateDir)) templateDir <- private$packageDirFramework
 
       private$synchronizeDirectories(
-        fromDir = file.path(templateDir, EXPORTDIR$simulationResult),
-        toDir = file.path(projectConfiguration$outputFolder, EXPORTDIR$simulationResult),
+        fromDir = file.path(templateDir, EXPORT_DIR$simulationResult),
+        toDir = file.path(projectConfiguration$outputFolder, EXPORT_DIR$simulationResult),
         filePrefixes = names(scenarioList)
       )
 
       private$synchronizeDirectories(
-        fromDir = file.path(templateDir, EXPORTDIR$pKAnalysisResults),
-        toDir = file.path(projectConfiguration$outputFolder, EXPORTDIR$pKAnalysisResults),
+        fromDir = file.path(templateDir, EXPORT_DIR$pKAnalysisResults),
+        toDir = file.path(projectConfiguration$outputFolder, EXPORT_DIR$pKAnalysisResults),
         filePrefixes = names(scenarioList)
       )
 
@@ -136,22 +136,22 @@ TestProjectBuilder <- R6::R6Class( # nolint
       )
 
       if (writeTestData) {
-        if (!dir.exists(file.path(templateDir, EXPORTDIR$simulationResult))) {
-          dir.create(file.path(templateDir, EXPORTDIR$simulationResult))
+        if (!dir.exists(file.path(templateDir, EXPORT_DIR$simulationResult))) {
+          dir.create(file.path(templateDir, EXPORT_DIR$simulationResult))
         }
 
         private$synchronizeDirectories(
-          fromDir = file.path(projectConfiguration$outputFolder, EXPORTDIR$simulationResult),
-          toDir = file.path(templateDir, EXPORTDIR$simulationResult)
+          fromDir = file.path(projectConfiguration$outputFolder, EXPORT_DIR$simulationResult),
+          toDir = file.path(templateDir, EXPORT_DIR$simulationResult)
         )
 
-        if (!dir.exists(file.path(templateDir, EXPORTDIR$pKAnalysisResults))) {
-          dir.create(file.path(templateDir, EXPORTDIR$pKAnalysisResults))
+        if (!dir.exists(file.path(templateDir, EXPORT_DIR$pKAnalysisResults))) {
+          dir.create(file.path(templateDir, EXPORT_DIR$pKAnalysisResults))
         }
 
         private$synchronizeDirectories(
-          fromDir = file.path(projectConfiguration$outputFolder, EXPORTDIR$pKAnalysisResults),
-          toDir = file.path(templateDir, EXPORTDIR$pKAnalysisResults),
+          fromDir = file.path(projectConfiguration$outputFolder, EXPORT_DIR$pKAnalysisResults),
+          toDir = file.path(templateDir, EXPORT_DIR$pKAnalysisResults),
           pattern = ".csv"
         )
       }
@@ -196,8 +196,8 @@ TestProjectBuilder <- R6::R6Class( # nolint
       )
 
       private$synchronizeDirectories(
-        fromDir = file.path(templateDir, EXPORTDIR$sensitivityResults),
-        toDir = file.path(projectConfiguration$outputFolder, EXPORTDIR$sensitivityResults)
+        fromDir = file.path(templateDir, EXPORT_DIR$sensitivityResults),
+        toDir = file.path(projectConfiguration$outputFolder, EXPORT_DIR$sensitivityResults)
       )
 
 
@@ -210,13 +210,13 @@ TestProjectBuilder <- R6::R6Class( # nolint
       )
 
       if (writeTestData) {
-        if (!dir.exists(file.path(templateDir, EXPORTDIR$sensitivityResults))) {
-          dir.create(file.path(templateDir, EXPORTDIR$sensitivityResults))
+        if (!dir.exists(file.path(templateDir, EXPORT_DIR$sensitivityResults))) {
+          dir.create(file.path(templateDir, EXPORT_DIR$sensitivityResults))
         }
 
         private$synchronizeDirectories(
-          fromDir = file.path(projectConfiguration$outputFolder, EXPORTDIR$sensitivityResults),
-          toDir = file.path(templateDir, EXPORTDIR$sensitivityResults)
+          fromDir = file.path(projectConfiguration$outputFolder, EXPORT_DIR$sensitivityResults),
+          toDir = file.path(templateDir, EXPORT_DIR$sensitivityResults)
         )
       }
 
@@ -717,7 +717,7 @@ TestProjectBuilder <- R6::R6Class( # nolint
           ),
           dictionary = "tpDictionary",
           dataFilter = "",
-          dataClass = DATACLASS$tpIndividual
+          dataClass = DATA_CLASS$tpIndividual
         )
       )
 
@@ -831,7 +831,7 @@ TestProjectBuilder <- R6::R6Class( # nolint
             "pkDictionary_ratios"
           ),
           dataFilter = "",
-          dataClass = DATACLASS$pkAggregated
+          dataClass = DATA_CLASS$pkAggregated
         )
       )
 

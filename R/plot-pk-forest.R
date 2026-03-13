@@ -1404,7 +1404,7 @@ validatePKForestConfigTable <- function(configTable, pkParameterDT, ...) {
 
   if (!is.null(dataObservedPK)) {
     checkmate::assertDataTable(dataObservedPK)
-    if (!DATACLASS$pkAggregated %in% unique(dataObservedPK$dataClass)) {
+    if (!DATA_CLASS$pkAggregated %in% unique(dataObservedPK$dataClass)) {
       stop("Please provide aggregated observed PK-Parameter data for this kind of plot ")
     }
   }

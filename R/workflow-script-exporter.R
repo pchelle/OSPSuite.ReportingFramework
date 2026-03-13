@@ -2,7 +2,7 @@
 #' @docType class
 #' @description Manages the export of an ePackage workflow.
 #' @keywords internal
-WorkflowScriptExporter <- R6::R6Class( # nolint
+WorkflowScriptExporter <- R6::R6Class(
   "WorkflowScriptExporter",
   inherit = ospsuite.utils::Printable,
   cloneable = TRUE,
@@ -908,8 +908,8 @@ WorkflowScriptExporter <- R6::R6Class( # nolint
 
       # adjust Unit
       dict[
-        TargetColumn %in% c("xValues", names(BIOMETRICUNITS)),
-        SourceUnit := c(xUnit, unlist(BIOMETRICUNITS))[match(TargetColumn, c("xValues", names(BIOMETRICUNITS)))]
+        TargetColumn %in% c("xValues", names(BIOMETRIC_UNITS)),
+        SourceUnit := c(xUnit, unlist(BIOMETRIC_UNITS))[match(TargetColumn, c("xValues", names(BIOMETRIC_UNITS)))]
       ]
 
       # adjust format
@@ -917,7 +917,7 @@ WorkflowScriptExporter <- R6::R6Class( # nolint
         wb = system.file("templates", "DataImportConfiguration.xlsx",
           package = "ospsuite.reportingframework"
         ),
-        sheetName = ifelse(dataClass %in% DATACLASS[c("tpIndividual", "tpAggregated")],
+        sheetName = ifelse(dataClass %in% DATA_CLASS[c("tpIndividual", "tpAggregated")],
           "tpDictionary", "pkDictionary"
         ),
         skipDescriptionRow = FALSE,

@@ -145,18 +145,18 @@ getSimulatedTimeprofile <- function(simulatedResult, outputPaths, aggregationFun
       merge(individualMatch, by.x = "IndividualId", by.y = "individualId") %>%
       dplyr::mutate(IndividualId = NULL) %>%
       data.table::setnames(old = "observedIndividualId", new = "individualId") %>%
-      dplyr::mutate(dataClass = DATACLASS$tpTwinPop)
+      dplyr::mutate(dataClass = DATA_CLASS$tpTwinPop)
   } else if (dplyr::n_distinct(dt$IndividualId) > 1) {
     dt <- performAggregation(
       dataToAggregate = dt,
       aggregationFun = aggregationFun,
       aggrCriteria = c("xValues", "paths", "dimension", "yUnit", "molWeight")
     ) %>%
-      dplyr::mutate(dataClass = DATACLASS$tpAggregated)
+      dplyr::mutate(dataClass = DATA_CLASS$tpAggregated)
   } else {
     dt <- dt %>%
       dplyr::select(c("xValues", "yValues", "paths", "dimension", "yUnit", "molWeight")) %>%
-      dplyr::mutate(dataClass = DATACLASS$tpIndividual)
+      dplyr::mutate(dataClass = DATA_CLASS$tpIndividual)
   }
 
   dt <- dt %>%

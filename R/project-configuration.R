@@ -4,7 +4,7 @@
 #' @format NULL
 #' @export
 #' @family project initialization
-ProjectConfigurationRF <- R6::R6Class( # nolint object_name_linter
+ProjectConfigurationRF <- R6::R6Class(
   "ProjectConfigurationRF",
   inherit = esqlabsR::ProjectConfiguration,
   cloneable = TRUE,

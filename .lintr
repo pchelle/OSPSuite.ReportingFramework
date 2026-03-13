@@ -1,5 +1,4 @@
 linters: linters = linters_with_defaults(
-    object_name_linter = NULL,
     line_length_linter = NULL,
     object_length_linter = NULL,
     brace_linter = NULL,
@@ -11,7 +10,7 @@ linters: linters = linters_with_defaults(
     vector_logic_linter = NULL,
     indentation_linter = NULL,
     return_linter = NULL,
-    object_name_linter(styles = c("camelCase", "symbols")))
+    object_name_linter(styles = c("camelCase", "UpperCamelCase", "SNAKE_CASE", "symbols")))
 exclusions: list(
   "inst/templates",
   "inst/doc",

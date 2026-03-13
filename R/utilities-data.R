@@ -30,8 +30,8 @@ readObservedDataByDictionary <- function(projectConfiguration,
   )
   checkmate::assertCharacter(dataList$dataClass, any.missing = FALSE)
   dataList <- switch(dataClassType,
-    timeprofile = dataList[dataClass %in% grep("^tp", unlist(DATACLASS), value = TRUE)],
-    pkParameter = dataList[dataClass %in% grep("^pk", unlist(DATACLASS), value = TRUE)]
+    timeprofile = dataList[dataClass %in% grep("^tp", unlist(DATA_CLASS), value = TRUE)],
+    pkParameter = dataList[dataClass %in% grep("^pk", unlist(DATA_CLASS), value = TRUE)]
   )
   if (nrow(dataList) == 0) stop(paste("no datafiles defined for", dataClassType))
 
@@ -295,7 +295,7 @@ readDataDictionary <- function(dictionaryFile,
 
   dict <- xlsxReadData(wb = dictionaryFile, sheetName = sheet, skipDescriptionRow = TRUE)
 
-  if (dataClass == DATACLASS$tpIndividual) {
+  if (dataClass == DATA_CLASS$tpIndividual) {
     checkmate::assertNames(
       dict$targetColumn,
       must.include = c(
@@ -308,7 +308,7 @@ readDataDictionary <- function(dictionaryFile,
         "yUnit"
       ), .var.name = paste("Check for missing targetColumns in dictionary", sheet)
     )
-  } else if (dataClass == DATACLASS$tpAggregated) {
+  } else if (dataClass == DATA_CLASS$tpAggregated) {
     checkmate::assertNames(
       dict$targetColumn,
       must.include = c(
@@ -322,7 +322,7 @@ readDataDictionary <- function(dictionaryFile,
         "nBelowLLOQ"
       ), .var.name = paste("Check for missing targetColumns in dictionary", sheet)
     )
-  } else if (dataClass == DATACLASS$pkIndividual) {
+  } else if (dataClass == DATA_CLASS$pkIndividual) {
     checkmate::assertNames(
       dict$targetColumn,
       must.include = c(
@@ -334,7 +334,7 @@ readDataDictionary <- function(dictionaryFile,
         "unit"
       ), .var.name = paste("Check for missing targetColumns in dictionary", sheet)
     )
-  } else if (dataClass == DATACLASS$pkAggregated) {
+  } else if (dataClass == DATA_CLASS$pkAggregated) {
     checkmate::assertNames(
       dict$targetColumn,
       must.include = c(
@@ -456,11 +456,11 @@ convertBiometrics <- function(data, dict, dictionaryName) {
   # Initialize variables used for data.tables
   targetColumn <- gender <- NULL
 
-  for (col in intersect(names(BIOMETRICUNITS), dict$targetColumn)) {
+  for (col in intersect(names(BIOMETRIC_UNITS), dict$targetColumn)) {
     unitFactor <- ospsuite::toUnit(
-      quantityOrDimension = ospsuite::getDimensionForUnit(BIOMETRICUNITS[[col]]),
+      quantityOrDimension = ospsuite::getDimensionForUnit(BIOMETRIC_UNITS[[col]]),
       values = 1,
-      targetUnit = BIOMETRICUNITS[[col]],
+      targetUnit = BIOMETRIC_UNITS[[col]],
       sourceUnit = dict[targetColumn == col]$sourceUnit[1]
     )
 
@@ -804,11 +804,11 @@ convertDataCombinedToDataTable <- function(datacombined) {
   dataDT <- dataDT[, which(colSums(is.na(dataDT)) != nrow(dataDT)), with = FALSE]
 
   # Set DataClass
-  dataDT[, dataClass := ifelse(any(!is.na(yErrorValues)), DATACLASS$tpAggregated, DATACLASS$tpIndividual),
+  dataDT[, dataClass := ifelse(any(!is.na(yErrorValues)), DATA_CLASS$tpAggregated, DATA_CLASS$tpIndividual),
     by = "group"
   ] # nolint indentation_linter
 
-  if (any(dataDT$dataClass == DATACLASS$tpIndividual) &&
+  if (any(dataDT$dataClass == DATA_CLASS$tpIndividual) &&
     !("individualId" %in% names(dataDT))) { # nolint indentation_linter
     stop("IndividualData needs meta data individualId")
   }
@@ -895,7 +895,7 @@ aggregateObservedDataGroups <- function(dataObserved,
   )
 
   aggregatedData <- addUniqueColumns(dataToAggregate, aggregatedData)
-  aggregatedData$dataClass <- DATACLASS$tpAggregated
+  aggregatedData$dataClass <- DATA_CLASS$tpAggregated
 
   aggregatedData <- setDataTypeAttributes(aggregatedData)
 
@@ -924,7 +924,7 @@ prepareDataForAggregation <- function(dataObserved, groups, groupSuffix) {
       "dataType", "dataClass"
     )
   )
-  checkmate::assertChoice(unique(dataObserved$dataClass), choices = DATACLASS$tpIndividual)
+  checkmate::assertChoice(unique(dataObserved$dataClass), choices = DATA_CLASS$tpIndividual)
 
   groups <- getIndividualDataGroups(dataObserved, groups)
 
@@ -1127,7 +1127,7 @@ getIndividualDataGroups <- function(dataObserved, groups, minN = 2) {
     dataObserved[, .(N = dplyr::n_distinct(individualId)),
       by = c("group", "dataClass", "dataType")
     ] # nolint indentation_linter
-  groupsAvailable <- unique(tmp[dataClass == DATACLASS$tpIndividual &
+  groupsAvailable <- unique(tmp[dataClass == DATA_CLASS$tpIndividual &
     dataType == "observed" &
     N >= minN]$group)
 
@@ -1140,7 +1140,7 @@ getIndividualDataGroups <- function(dataObserved, groups, minN = 2) {
       warning(paste(
         "Groups", paste(unsuitableGroups, collapse = ", "), "are not suited for grouping.",
         "Check if they are available in data, have more then", minN, "Individuals or
-                    if they are have data class", DATACLASS$tpIndividual
+                    if they are have data class", DATA_CLASS$tpIndividual
       ))
     }
     groups <- intersect(groups, groupsAvailable)

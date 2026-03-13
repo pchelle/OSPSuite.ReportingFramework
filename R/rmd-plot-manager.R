@@ -2,7 +2,7 @@
 #' @docType class
 #' @description Manages the creation and writing of .Rmd files for plots.
 #' @keywords internal
-RmdPlotManager <- R6::R6Class( # nolint
+RmdPlotManager <- R6::R6Class(
   "RmdPlotManager",
   inherit = ospsuite.utils::Printable,
   cloneable = TRUE,

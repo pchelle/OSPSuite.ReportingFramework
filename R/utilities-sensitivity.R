@@ -71,7 +71,7 @@ runSensitivityAnalysisForScenarios <-
       )
     }
 
-    outputFolder <- file.path(projectConfiguration$outputFolder, EXPORTDIR$sensitivityResults)
+    outputFolder <- file.path(projectConfiguration$outputFolder, EXPORT_DIR$sensitivityResults)
     if (!dir.exists(outputFolder)) dir.create(outputFolder)
 
     dtScenarios <- getScenarioDefinitions(projectConfiguration$scenariosFile)

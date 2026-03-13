@@ -1,7 +1,7 @@
 #' @title enumeration keys for Time range shortcut
 #' @export
 #' @family enumerations
-TIMERANGE <- ospsuite.utils::enum(c( # nolint
+TIME_RANGE <- ospsuite.utils::enum(c(
   total = "total",
   firstApplication = "firstApplication",
   lastApplication = "lastApplication"
@@ -10,7 +10,7 @@ TIMERANGE <- ospsuite.utils::enum(c( # nolint
 #' @title enumeration keys for `DataClass`
 #' @export
 #' @family enumerations
-DATACLASS <- ospsuite.utils::enum(c( # nolint
+DATA_CLASS <- ospsuite.utils::enum(c(
   tpIndividual = "tp Individual",
   tpAggregated = "tp Aggregated",
   pkIndividual = "pk Individual",
@@ -21,7 +21,7 @@ DATACLASS <- ospsuite.utils::enum(c( # nolint
 #' @title enumeration keys for exportDirectories
 #' @export
 #' @family enumerations
-EXPORTDIR <- ospsuite.utils::enum(c( # nolint
+EXPORT_DIR <- ospsuite.utils::enum(c(
   simulationResult = "SimulationResults",
   sensitivityResults = "SensitivityResults",
   pKAnalysisResults = "PKAnalysisResults"
@@ -31,7 +31,7 @@ EXPORTDIR <- ospsuite.utils::enum(c( # nolint
 #' @title enumeration biometric units
 #' @export
 #' @family enumerations
-BIOMETRICUNITS <- ospsuite.utils::enum(c( # nolint
+BIOMETRIC_UNITS <- ospsuite.utils::enum(c(
   age = "year(s)",
   weight = "kg",
   height = "cm"

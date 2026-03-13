@@ -22,7 +22,7 @@ calculatePKParameterForScenarios <- function(projectConfiguration,
   checkmate::assertClass(projectConfiguration, classes = "ProjectConfiguration")
   checkmate::assertList(scenarioResults, any.missing = FALSE, names = "named")
 
-  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORTDIR$pKAnalysisResults)
+  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORT_DIR$pKAnalysisResults)
   if (!dir.exists(outputFolder)) dir.create(outputFolder)
 
   dtScenarios <- getScenarioDefinitions(wbScenarios = projectConfiguration$scenariosFile)
@@ -302,7 +302,7 @@ loadPkAnalysisRawData <- function(projectConfiguration, scenarioName, scenarioSi
   # initialize variables to avoid messages
   unit <- NULL
 
-  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORTDIR$pKAnalysisResults)
+  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORT_DIR$pKAnalysisResults)
   if (!dir.exists(outputFolder)) dir.create(outputFolder)
 
   fileName <- file.path(outputFolder, paste0(scenarioName, ".csv"))

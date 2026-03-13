@@ -122,7 +122,7 @@ dataFilesSheet <- rbind(
       "tpDictionaryAggregated"
     ),
     DataFilter = c("", "PKValue == 1", "STUD != 1234"),
-    DataClass = c(DATACLASS$tpIndividual, DATACLASS$tpIndividual, DATACLASS$tpAggregated)
+    DataClass = c(DATA_CLASS$tpIndividual, DATA_CLASS$tpIndividual, DATA_CLASS$tpAggregated)
   )
 )
 

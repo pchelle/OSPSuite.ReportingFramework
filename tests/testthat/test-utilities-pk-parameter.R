@@ -3,7 +3,7 @@
 test_that("calculatePKParameterForScenarios works correctly", {
   calculatePKParameterForScenarios(projectConfiguration, scenarioResults)
   # Check if output files are created as expected (you may need to adjust this based on your implementation)
-  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORTDIR$pKAnalysisResults)
+  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORT_DIR$pKAnalysisResults)
   expect_true(dir.exists(outputFolder))
 })
 

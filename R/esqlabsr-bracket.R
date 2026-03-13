@@ -125,7 +125,7 @@ createScenarios.wrapped <- function(projectConfiguration, # nolint
 #' @export
 #' @family scenario management
 loadScenarioResultsToFramework <- function(projectConfiguration, scenarioNames) {
-  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORTDIR$simulationResult)
+  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORT_DIR$simulationResult)
   resultFiles <- file.path(outputFolder, paste0(scenarioNames, ".csv"))
 
   if (!all(file.exists(resultFiles))) {
@@ -183,7 +183,7 @@ loadScenarioResultsToFramework <- function(projectConfiguration, scenarioNames) 
 #' @export
 #' @family scenario management
 runAndSaveScenarios <- function(projectConfiguration, scenarioList, simulationRunOptions = NULL, ...) {
-  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORTDIR$simulationResult)
+  outputFolder <- file.path(projectConfiguration$outputFolder, EXPORT_DIR$simulationResult)
 
   scenarioResults <- list()
 
@@ -233,7 +233,7 @@ runOrLoadScenarios <- function(projectConfiguration, scenarioList, simulationRun
   scenarioResults <- list()
 
   for (sc in names(scenarioList)) {
-    if (file.exists(file.path(projectConfiguration$outputFolder, EXPORTDIR$simulationResult, paste0(sc, ".csv")))) {
+    if (file.exists(file.path(projectConfiguration$outputFolder, EXPORT_DIR$simulationResult, paste0(sc, ".csv")))) {
       scenarioResults[sc] <- loadScenarioResultsToFramework(projectConfiguration, sc)
     } else {
       scenarioResults[sc] <- runAndSaveScenarios(projectConfiguration, scenarioList[sc], simulationRunOptions, ...)

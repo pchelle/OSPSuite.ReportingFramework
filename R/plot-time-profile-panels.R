@@ -190,8 +190,8 @@ plotTimeProfiles <- function(projectConfiguration,
     dataObserved = dataObserved
   )
 
-  if (any(plotData$data$dataClass == DATACLASS$tpAggregated) &&
-    plotData$data[dataClass == DATACLASS$tpAggregated, uniqueN(yErrorType)] > 1) {
+  if (any(plotData$data$dataClass == DATA_CLASS$tpAggregated) &&
+    plotData$data[dataClass == DATA_CLASS$tpAggregated, uniqueN(yErrorType)] > 1) {
     tmp <- unique(plotData$data[, c("dataType", "yErrorType")])
     stop(paste(
       "Aggregation methods are not consistent! ",
@@ -506,7 +506,7 @@ checkAndAdjustYlimits <- function(plotData,
 
     tmp <- simulatedData[xValues >= timeRangeSim[1] &
       xValues <= timeRangeSim[2]] # nolint indentation_linter
-    if (simulatedData$dataClass[1] == DATACLASS$tpAggregated) {
+    if (simulatedData$dataClass[1] == DATA_CLASS$tpAggregated) {
       if (simulatedData$yErrorType[1] == ospsuite::DataErrorType$ArithmeticStdDev) {
         tmp <- tmp[, yMin := yValues - yErrorValues]
       }
@@ -783,7 +783,7 @@ getFootNoteLines <- function(dataObserved, dtDataReference) {
   }
 
   footnoteLines <- NULL
-  if (any(dataObserved$dataClass == DATACLASS$tpAggregated)) {
+  if (any(dataObserved$dataClass == DATA_CLASS$tpAggregated)) {
     errorLabels <- getErrorLabels(dataObserved$yErrorType[1])
 
     footnoteLines <- paste(
@@ -1259,9 +1259,9 @@ createNewConfig <- function(scenarios, dataObserved) {
     timeUnit = "h",
     timeOffset = 0,
     timeOffset_Reference = 0,
-    timeRange_total = TIMERANGE$total,
-    timeRange_firstApplication = TIMERANGE$firstApplication,
-    timeRange_lastApplication = TIMERANGE$lastApplication,
+    timeRange_total = TIME_RANGE$total,
+    timeRange_firstApplication = TIME_RANGE$firstApplication,
+    timeRange_lastApplication = TIME_RANGE$lastApplication,
     splitPlotsPerTimeRange = 1,
     nFacetColumns = 3,
     yScale = "linear, log",

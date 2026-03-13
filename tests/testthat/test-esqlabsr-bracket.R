@@ -17,7 +17,7 @@ test_that("TestProject has correct format", {
   # Perform assertions
   expect_true(length(scenarioList) > 0)
 
-  expect_true(length(list.files(file.path(projectConfiguration$outputFolder, EXPORTDIR$simulationResult))) > 0)
+  expect_true(length(list.files(file.path(projectConfiguration$outputFolder, EXPORT_DIR$simulationResult))) > 0)
 })
 
 
@@ -57,7 +57,7 @@ test_that("runAndSaveScenarios runs and saves scenarios", {
 
   # Verify saved results
   for (sc in scenarioNames) {
-    resultFile <- file.path(projectConfigurationTest$outputFolder, EXPORTDIR$simulationResult, paste0(sc, ".csv"))
+    resultFile <- file.path(projectConfigurationTest$outputFolder, EXPORT_DIR$simulationResult, paste0(sc, ".csv"))
     expect_true(file.exists(resultFile))
   }
 
@@ -70,7 +70,7 @@ test_that("runAndSaveScenarios runs and saves scenarios", {
 
   # Verify saved results
   for (sc in scenarioNames) {
-    resultFile <- file.path(projectConfigurationTest$outputFolder, EXPORTDIR$simulationResult, paste0(sc, ".csv"))
+    resultFile <- file.path(projectConfigurationTest$outputFolder, EXPORT_DIR$simulationResult, paste0(sc, ".csv"))
     expect_true(file.exists(resultFile))
   }
 

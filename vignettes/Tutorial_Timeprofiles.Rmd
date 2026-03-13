@@ -236,7 +236,7 @@ tmp <- xlsxReadData(
   convertHeaders = FALSE
 )
 
-knitr::kable(tmp[DataClass == DATACLASS$tpIndividual])
+knitr::kable(tmp[DataClass == DATA_CLASS$tpIndividual])
 ```
 
 - Match existing columns of the datasets when available.

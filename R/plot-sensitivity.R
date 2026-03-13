@@ -17,7 +17,7 @@ plotSensitivity <- function(projectConfiguration,
 
   checkmate::assertFileExists(
     x = file.path(
-      projectConfiguration$outputFolder, EXPORTDIR$sensitivityResults,
+      projectConfiguration$outputFolder, EXPORT_DIR$sensitivityResults,
       unique(sensitivityAnalyisName(
         onePlotConfig$scenario,
         onePlotConfig$sensitivityParameterSheet
@@ -137,7 +137,7 @@ prepareSensitivityPlotData <- function(onePlotConfig,
       simulation = scenarioList[[configLine$scenario[1]]]$simulation,
       filePaths = file.path(
         projectConfiguration$outputFolder,
-        EXPORTDIR$sensitivityResults,
+        EXPORT_DIR$sensitivityResults,
         sensitivityAnalyisName(configLine$scenario[1], configLine$sensitivityParameterSheet[1])
       )
     )
@@ -172,7 +172,7 @@ prepareSensitivityPlotData <- function(onePlotConfig,
       merge(
         fread(file = file.path(
           projectConfiguration$outputFolder,
-          EXPORTDIR$sensitivityResults,
+          EXPORT_DIR$sensitivityResults,
           sensitivityAnalyisName(configLine$scenario[1], configLine$sensitivityParameterSheet[1])
         ))[, c("ParameterPath", "Parameter")] %>%
           unique() %>%

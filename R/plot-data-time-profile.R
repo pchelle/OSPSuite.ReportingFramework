@@ -2,7 +2,7 @@
 #' @docType class
 #' @description An object to collect plot Data and other information to create a time profile plot
 #' @keywords internal
-PlotDataTimeProfile <- R6::R6Class( # nolint
+PlotDataTimeProfile <- R6::R6Class(
   "RmdPlotManager",
   inherit = ospsuite.utils::Printable,
   cloneable = TRUE,
@@ -71,7 +71,7 @@ PlotDataTimeProfile <- R6::R6Class( # nolint
           configTable = self$configTable
         )
       # Set labels
-      if (any(unique(dtSimulated$dataClass) %in% DATACLASS$tpAggregated)) {
+      if (any(unique(dtSimulated$dataClass) %in% DATA_CLASS$tpAggregated)) {
         errorLabels <- getErrorLabels(dtSimulated$yErrorType[1])
         private$.tpLabelSimulatedMean <- errorLabels[1]
         private$.tpLabelSimulatedRange <- errorLabels[2]
@@ -170,7 +170,7 @@ PlotDataTimeProfile <- R6::R6Class( # nolint
 
       dtCaption <- getPlotIdForColumns(configTable = configTable, col = "outputPathIds")
 
-      if (any(private$.dataSimulated$dataClass == DATACLASS$tpTwinPop)) {
+      if (any(private$.dataSimulated$dataClass == DATA_CLASS$tpTwinPop)) {
         dtCaption <- splitCaptionByIndividuals(
           configTable = configTable,
           individualIdVector = sort(unique(self$data$individualId)),
